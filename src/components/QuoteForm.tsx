@@ -217,25 +217,32 @@ export function QuoteForm() {
   return (
     <section
       id="quote"
-      className="relative scroll-mt-24 border-t border-[var(--line)] py-16 sm:py-20"
+      className="relative scroll-mt-24 border-t border-[var(--line)] py-12 sm:py-16"
       aria-labelledby="quote-heading"
     >
+      <div className="pointer-events-none absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--red)_40%,transparent)] to-transparent" />
       <div className="container section-pad">
         <div className="mx-auto max-w-2xl">
-          <p className="font-display text-sm tracking-[0.2em] text-[var(--red)]">
-            Quote request
-          </p>
+          <div className="mb-2.5 flex items-center gap-2.5">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-[var(--red)] shadow-[0_0_10px_rgba(224,16,42,0.7)]"
+              aria-hidden
+            />
+            <p className="font-display text-sm tracking-[0.2em] text-[var(--red)]">
+              Quote request
+            </p>
+          </div>
           <h2
             id="quote-heading"
-            className="mt-2 font-display text-[clamp(1.9rem,6vw,2.75rem)] leading-none text-[var(--ink)]"
+            className="mt-1 font-display text-[clamp(1.85rem,5.5vw,2.55rem)] leading-none text-[var(--ink)]"
           >
             Get a quote
           </h2>
-          <p className="mt-4 text-[var(--fog)]">
+          <p className="mt-3.5 text-[var(--fog)]">
             Takes about a minute. Photos help us price the job accurately.
           </p>
 
-          <div className="mt-8 overflow-hidden rounded-[calc(var(--radius)+6px)] border border-[var(--line)] bg-[var(--bg-panel)] shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+          <div className="mt-7 overflow-hidden rounded-[calc(var(--radius)+6px)] border border-[var(--line)] bg-[var(--bg-panel)] shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
             {!submitted && (
               <div className="border-b border-[var(--line)] px-4 py-4 sm:px-6">
                 <div className="flex items-center justify-between gap-3">
