@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { Reveal } from "./Reveal";
+import { SectionEyebrow } from "./SectionEyebrow";
 
 const hours = [
   { day: "Monday – Saturday", time: "9 a.m. – 7 p.m." },
@@ -8,40 +9,31 @@ const hours = [
 ];
 
 export function HoursLocation() {
-  const reduce = useReducedMotion();
-
   return (
     <section
       id="hours"
-      className="relative border-t border-[var(--line)] py-16 sm:py-20"
+      className="relative border-t border-[var(--line)] py-12 sm:py-16"
       aria-labelledby="hours-heading"
     >
+      <div className="pointer-events-none absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--red)_40%,transparent)] to-transparent" />
       <div className="container section-pad">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.5 }}
-          className="grid gap-8 overflow-hidden rounded-[calc(var(--radius)+4px)] border border-[var(--line)] bg-[var(--bg-panel)] p-6 sm:grid-cols-2 sm:p-8"
-        >
+        <Reveal className="grid gap-7 overflow-hidden rounded-[calc(var(--radius)+4px)] border border-[var(--line)] bg-[var(--bg-panel)] p-5 sm:grid-cols-2 sm:gap-8 sm:p-7">
           <div>
-            <p className="font-display text-sm tracking-[0.2em] text-[var(--red)]">
-              Find us
-            </p>
+            <SectionEyebrow>Find us</SectionEyebrow>
             <h2
               id="hours-heading"
-              className="mt-2 font-display text-[clamp(1.8rem,5vw,2.4rem)] leading-none text-[var(--ink)]"
+              className="mt-1 font-display text-[clamp(1.75rem,5vw,2.3rem)] leading-none text-[var(--ink)]"
             >
               Hours & location
             </h2>
-            <p className="mt-5 text-lg font-medium text-[var(--silver)]">
+            <p className="mt-4 text-lg font-medium text-[var(--silver)]">
               Brantford, ON
             </p>
             <a
               href="https://www.instagram.com/brantautoking/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-[var(--fog)] underline-offset-4 hover:text-[var(--ink)] hover:underline"
+              className="mt-3 inline-flex items-center gap-2 text-[var(--fog)] underline-offset-4 hover:text-[var(--ink)] hover:underline"
             >
               Instagram @brantautoking
               <span aria-hidden="true">↗</span>
@@ -52,7 +44,7 @@ export function HoursLocation() {
             <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
               Hours
             </h3>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-3.5 space-y-3">
               {hours.map((row) => (
                 <li
                   key={row.day}
@@ -64,7 +56,7 @@ export function HoursLocation() {
               ))}
             </ul>
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { Reveal } from "./Reveal";
+import { SectionEyebrow } from "./SectionEyebrow";
 
 const steps = [
   {
@@ -21,54 +22,45 @@ const steps = [
 ];
 
 export function HowItWorks() {
-  const reduce = useReducedMotion();
-
   return (
     <section
       id="how"
-      className="relative border-t border-[var(--line)] py-16 sm:py-20"
+      className="relative border-t border-[var(--line)] py-12 sm:py-16"
       aria-labelledby="how-heading"
     >
+      <div className="pointer-events-none absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--red)_40%,transparent)] to-transparent" />
       <div className="container section-pad">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="font-display text-sm tracking-[0.2em] text-[var(--red)]">
-            How it works
-          </p>
+        <Reveal>
+          <SectionEyebrow>How it works</SectionEyebrow>
           <h2
             id="how-heading"
-            className="mt-2 max-w-lg font-display text-[clamp(1.9rem,6vw,2.75rem)] leading-none text-[var(--ink)]"
+            className="mt-1 max-w-lg font-display text-[clamp(1.85rem,5.5vw,2.55rem)] leading-none text-[var(--ink)]"
           >
             Three steps. No endless message thread.
           </h2>
-        </motion.div>
+        </Reveal>
 
-        <ol className="mt-10 grid gap-5 sm:grid-cols-3">
+        <ol className="mt-8 grid gap-4 sm:mt-9 sm:grid-cols-3 sm:gap-5">
           {steps.map((step, i) => (
-            <motion.li
+            <Reveal
               key={step.n}
-              initial={reduce ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.45, delay: reduce ? 0 : i * 0.08 }}
+              as="li"
+              delay={i * 0.07}
+              y={18}
               className="relative overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-[var(--bg-panel)] p-5 sm:p-6"
             >
-              <span className="font-display text-4xl leading-none text-[color-mix(in_srgb,var(--red)_55%,transparent)]">
+              <span
+                className="absolute left-0 top-5 h-8 w-[2px] rounded-r bg-[var(--red)]"
+                aria-hidden
+              />
+              <span className="font-display text-4xl leading-none text-[color-mix(in_srgb,var(--red)_50%,transparent)]">
                 {step.n}
               </span>
-              <h3 className="mt-4 text-lg font-semibold text-[var(--ink)]">
+              <h3 className="mt-3.5 text-lg font-semibold text-[var(--ink)]">
                 {step.title}
               </h3>
               <p className="mt-2 text-[0.95rem] text-[var(--fog)]">{step.body}</p>
-              <div
-                className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(224,16,42,0.18),transparent_70%)]"
-                aria-hidden
-              />
-            </motion.li>
+            </Reveal>
           ))}
         </ol>
       </div>
